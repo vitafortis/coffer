@@ -27,25 +27,25 @@
 		<!-- The key is hidden where it's inside the lock: over the keyway, and left of its centre. -->
 		<mask id="{id}-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
 			<rect width="32" height="32" fill="#fff" />
-			<rect width="14" height="32" fill="#000" />
-			<path d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="#000" />
+			<rect width="16" height="32" fill="#000" />
+			<path d="M16 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 16 10.9z" fill="#000" />
 		</mask>
 	</defs>
 	<rect width="32" height="32" rx="8" fill="url(#{id}-tile)" />
 	<rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#e46aa3" stroke-opacity="0.25" />
 	<circle class={still ? 'ring-still' : 'ring'} cx="16" cy="16" r="10" fill="none" stroke="#e46aa3" stroke-width="1.5" />
 	<!-- glow: the keyway's shape, blurred, lit while the key is in -->
-	{#if !still}<path class="glow" d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="#f08ab8" stroke="#f08ab8" stroke-width="2.4" stroke-linejoin="round" filter="url(#{id}-glow)" />{/if}
+	{#if !still}<path class="glow" d="M16 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 16 10.9z" fill="#f08ab8" stroke="#f08ab8" stroke-width="2.4" stroke-linejoin="round" filter="url(#{id}-glow)" />{/if}
 	<!-- keyway: white, with a thin garnet border a hair away from it -->
-	<path d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="none" stroke="#e46aa3" stroke-width="2.3" stroke-linejoin="round" />
-	<path d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="none" stroke="#1e0b16" stroke-width="1.5" stroke-linejoin="round" />
-	<path d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="#fff" />
+	<path d="M16 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 16 10.9z" fill="none" stroke="#e46aa3" stroke-width="2.3" stroke-linejoin="round" />
+	<path d="M16 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 16 10.9z" fill="none" stroke="#1e0b16" stroke-width="1.5" stroke-linejoin="round" />
+	<path d="M16 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 16 10.9z" fill="#fff" />
 	<!-- key: tip at the left, bit under the shaft, a collar, and the bow. Edged in the tile's colour. -->
 	<g mask="url(#{id}-outside)">
 		<g class={still ? 'key-still' : 'key'}>
 			<!-- Turning about the shaft (y = 13.6) reads as scaling the key through a thin bar. -->
 			<g class={still ? '' : 'turn'}>
-				<g transform="translate(12 13.6) scale(0.9) translate(-12 -13.4)" fill="url(#{id}-key)" stroke="#1a0812" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
+				<g transform="translate(12 13.6) scale(0.85) translate(-12 -13.4)" fill="url(#{id}-key)" stroke="#1a0812" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
 					<path d="M12 13.4l1.3-1.2H21v2.4h-7.7z M13.8 14.6h3.4v2.6h-1.1v-1h-1.1v1h-1.2z" />
 					<path d="M24.1 10.1a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6zm0 2.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z" fill-rule="evenodd" />
 					<path d="M20.6 12.2h1v2.4h-1z" />
@@ -79,16 +79,16 @@
 		animation-name: glow;
 	}
 	.key-still {
-		transform: translateX(1.2px);
+		transform: translateX(3.5px);
 	}
 	.ring-still {
 		stroke-opacity: 0.45;
 	}
 	/* Out has the tip at the keyway's edge; in has it all the way in, with only the collar and bow showing. */
 	@keyframes key {
-		0%, 8% { transform: translateX(4.9px); }
-		24%, 74% { transform: translateX(-1.3px); }
-		90%, 100% { transform: translateX(4.9px); }
+		0%, 8% { transform: translateX(5.9px); }
+		24%, 74% { transform: translateX(1.1px); }
+		90%, 100% { transform: translateX(5.9px); }
 	}
 	/* Edge-on, a key is still a thin bar: it flips from 0.14 to -0.14 rather than through 0. */
 	@keyframes turn {
@@ -116,7 +116,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.key {
 			animation: none;
-			transform: translateX(1.2px);
+			transform: translateX(3.5px);
 		}
 		.turn {
 			animation: none;
