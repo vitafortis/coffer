@@ -1,12 +1,12 @@
 <script lang="ts">
 	/**
-	 * Coffer: a keyhole in a ring, in Orbital's layout. A garnet key slides in (its tip disappears
-	 * into the keyhole), turns a half turn about its shaft (the bow goes edge-on and the teeth come
-	 * round to the top), the ring lights up as it unlocks, then it turns back and slides out. Still
-	 * when `still`, or when motion is turned off; static/favicon.svg is the still frame (key half in).
+	 * Coffer: a keyhole in a ring, in Orbital's layout, with a key. The key slides into the keyhole
+	 * (staying in front of it, edged in the tile's colour so it reads against the white), turns a
+	 * half turn about its shaft, the ring lights up as it unlocks, then it turns back and slides out.
+	 * Still when `still`, or when motion is turned off; static/favicon.svg is the still frame (key in).
 	 */
 	let { size = 28, still = false }: { size?: number; still?: boolean } = $props();
-	// Gradient and mask ids must be unique per instance; the logo appears more than once on some pages.
+	// Gradient ids must be unique per instance; the logo appears more than once on some pages.
 	const id = $props.id();
 </script>
 
@@ -17,30 +17,22 @@
 			<stop offset="1" stop-color="#12060d" />
 		</linearGradient>
 		<linearGradient id="{id}-key" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0" stop-color="#f7b3d2" />
-			<stop offset="1" stop-color="#e46aa3" />
+			<stop offset="0" stop-color="#f9c0da" />
+			<stop offset="1" stop-color="#e05c9b" />
 		</linearGradient>
-		<!-- The key is hidden where it's inside the lock: over the keyhole, and left of its centre. -->
-		<mask id="{id}-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
-			<rect width="32" height="32" fill="#fff" />
-			<rect width="16" height="32" fill="#000" />
-			<path d="M16 10.6a3 3 0 0 1 1.55 5.57l.85 4.2a.9.9 0 0 1-.88 1.08h-3.04a.9.9 0 0 1-.88-1.08l.85-4.2A3 3 0 0 1 16 10.6z" fill="#000" stroke="#000" stroke-width="0.5" />
-		</mask>
 	</defs>
 	<rect width="32" height="32" rx="8" fill="url(#{id}-tile)" />
 	<rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#e46aa3" stroke-opacity="0.25" />
 	<circle class={still ? 'ring-still' : 'ring'} cx="16" cy="16" r="10" fill="none" stroke="#e46aa3" stroke-width="1.5" />
-	<!-- keyhole: a round head and a tapered slot, one smooth shape, centred in the ring -->
-	<path d="M16 10.6a3 3 0 0 1 1.55 5.57l.85 4.2a.9.9 0 0 1-.88 1.08h-3.04a.9.9 0 0 1-.88-1.08l.85-4.2A3 3 0 0 1 16 10.6z" fill="#fff" />
-	<!-- key: blade toward the keyhole, bow on the right -->
-	<g mask="url(#{id}-outside)">
-		<g class={still ? 'key-still' : 'key'}>
-			<!-- Turning about the shaft (y = 13.7) reads as scaling the key through a thin bar. -->
-			<g class={still ? '' : 'turn'} fill="url(#{id}-key)">
-				<path d="M20 12.85h5.6v1.7H20l-.75-.85z" />
-				<path d="M20.9 14.5h2.4v1.7h-.8v-.6h-.8v.6h-.8z" />
-				<path d="M27.9 11.2a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8zm0 1.95a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9z" fill-rule="evenodd" />
-			</g>
+	<!-- keyhole: a round head and a tapered slot, left of centre so it and the key sit in the ring together -->
+	<path d="M13.4 10a3.4 3.4 0 0 1 1.8 6.3l.95 4.7a1 1 0 0 1-.98 1.2h-3.54a1 1 0 0 1-.98-1.2l.95-4.7A3.4 3.4 0 0 1 13.4 10z" fill="#fff" />
+	<!-- key: tip at the left, bit under the shaft, a collar, and the bow. Edged in the tile's colour. -->
+	<g class={still ? 'key-still' : 'key'}>
+		<!-- Turning about the shaft (y = 13.4) reads as scaling the key through a thin bar. -->
+		<g class={still ? '' : 'turn'} fill="url(#{id}-key)" stroke="#1a0812" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
+			<path d="M12 13.4l1.3-1.2H21v2.4h-7.7z M13.8 14.6h3.4v2.6h-1.1v-1h-1.1v1h-1.2z" />
+			<path d="M24.1 10.1a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6zm0 2.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z" fill-rule="evenodd" />
+			<path d="M20.6 12.2h1v2.4h-1z" />
 		</g>
 	</g>
 </svg>
@@ -57,22 +49,23 @@
 	}
 	.turn {
 		transform-box: view-box;
-		transform-origin: 0 13.7px;
+		transform-origin: 0 13.4px;
 		animation-name: turn;
 	}
 	.ring {
 		animation-name: ring;
 	}
 	.key-still {
-		transform: translateX(-3px);
+		transform: translateX(1.2px);
 	}
 	.ring-still {
 		stroke-opacity: 0.45;
 	}
+	/* Out has the tip just clear of the keyhole; in has it at the keyhole's centre. */
 	@keyframes key {
-		0%, 8% { transform: translateX(0); }
-		24%, 74% { transform: translateX(-5.6px); }
-		90%, 100% { transform: translateX(0); }
+		0%, 8% { transform: translateX(4.4px); }
+		24%, 74% { transform: translateX(1.2px); }
+		90%, 100% { transform: translateX(4.4px); }
 	}
 	/* Edge-on, a key is still a thin bar: it flips from 0.14 to -0.14 rather than through 0. */
 	@keyframes turn {
@@ -92,7 +85,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.key {
 			animation: none;
-			transform: translateX(-3px);
+			transform: translateX(1.2px);
 		}
 		.turn {
 			animation: none;
