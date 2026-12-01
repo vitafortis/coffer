@@ -2,7 +2,7 @@
 	/**
 	 * Coffer: a keyhole in a ring, in Orbital's layout, with a key. The keyway is white with a thin
 	 * garnet border. The key slides in and disappears behind the keyway, turns a half turn about its
-	 * shaft, the ring lights up as it unlocks, then it turns back and slides out. Still when `still`,
+	 * shaft, the ring lights up and the keyway glows as it unlocks, then it turns back and slides out. Still when `still`,
 	 * or when motion is turned off; static/favicon.svg is the still frame (key half in).
 	 */
 	let { size = 28, still = false }: { size?: number; still?: boolean } = $props();
@@ -20,6 +20,10 @@
 			<stop offset="0" stop-color="#f9c0da" />
 			<stop offset="1" stop-color="#e05c9b" />
 		</linearGradient>
+		<!-- A soft light around the keyway while the key is in. -->
+		<filter id="{id}-glow" x="-1" y="-1" width="3" height="3" color-interpolation-filters="sRGB">
+			<feGaussianBlur stdDeviation="1.6" />
+		</filter>
 		<!-- The key is hidden where it's inside the lock: over the keyway, and left of its centre. -->
 		<mask id="{id}-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
 			<rect width="32" height="32" fill="#fff" />
@@ -30,6 +34,8 @@
 	<rect width="32" height="32" rx="8" fill="url(#{id}-tile)" />
 	<rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#e46aa3" stroke-opacity="0.25" />
 	<circle class={still ? 'ring-still' : 'ring'} cx="16" cy="16" r="10" fill="none" stroke="#e46aa3" stroke-width="1.5" />
+	<!-- glow: the keyway's shape, blurred, lit while the key is in -->
+	{#if !still}<path class="glow" d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="#f08ab8" stroke="#f08ab8" stroke-width="2.4" stroke-linejoin="round" filter="url(#{id}-glow)" />{/if}
 	<!-- keyway: white, with a thin garnet border a hair away from it -->
 	<path d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="none" stroke="#e46aa3" stroke-width="2.3" stroke-linejoin="round" />
 	<path d="M14 10.9a2.7 2.7 0 0 1 1.45 4.98l.75 3.62a.8.8 0 0 1-.78.96h-2.84a.8.8 0 0 1-.78-.96l.75-3.62A2.7 2.7 0 0 1 14 10.9z" fill="none" stroke="#1e0b16" stroke-width="1.5" stroke-linejoin="round" />
@@ -53,7 +59,8 @@
 	/* One 6.4s cycle: slide in, turn, unlock, turn back, slide out. */
 	.key,
 	.turn,
-	.ring {
+	.ring,
+	.glow {
 		animation: 6.4s cubic-bezier(0.55, 0, 0.3, 1) infinite;
 	}
 	.key {
@@ -66,6 +73,10 @@
 	}
 	.ring {
 		animation-name: ring;
+	}
+	.glow {
+		opacity: 0;
+		animation-name: glow;
 	}
 	.key-still {
 		transform: translateX(1.2px);
@@ -89,6 +100,14 @@
 		63.01% { transform: scaleY(0.14); animation-timing-function: ease-out; }
 		68%, 100% { transform: scaleY(1); }
 	}
+	/* Fades in as the key seats, brightest while it turns, gone as it comes out. */
+	@keyframes glow {
+		0%, 18% { opacity: 0; }
+		26% { opacity: 0.55; }
+		42%, 58% { opacity: 1; }
+		70% { opacity: 0.55; }
+		82%, 100% { opacity: 0; }
+	}
 	@keyframes ring {
 		0%, 38% { stroke-opacity: 0.45; }
 		44%, 58% { stroke-opacity: 1; }
@@ -105,6 +124,10 @@
 		.ring {
 			animation: none;
 			stroke-opacity: 0.45;
+		}
+		.glow {
+			animation: none;
+			opacity: 0;
 		}
 	}
 </style>
