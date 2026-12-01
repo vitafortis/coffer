@@ -20,25 +20,26 @@
 			<stop offset="0" stop-color="#f7b3d2" />
 			<stop offset="1" stop-color="#e46aa3" />
 		</linearGradient>
-		<!-- What's left of the keyhole's centre is inside the lock. -->
-		<clipPath id="{id}-outside"><rect x="16" y="0" width="16" height="32" /></clipPath>
+		<!-- The key is hidden where it's inside the lock: over the keyhole, and left of its centre. -->
+		<mask id="{id}-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+			<rect width="32" height="32" fill="#fff" />
+			<rect width="16" height="32" fill="#000" />
+			<path d="M16 10.6a3 3 0 0 1 1.55 5.57l.85 4.2a.9.9 0 0 1-.88 1.08h-3.04a.9.9 0 0 1-.88-1.08l.85-4.2A3 3 0 0 1 16 10.6z" fill="#000" stroke="#000" stroke-width="0.5" />
+		</mask>
 	</defs>
 	<rect width="32" height="32" rx="8" fill="url(#{id}-tile)" />
 	<rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#e46aa3" stroke-opacity="0.25" />
 	<circle class={still ? 'ring-still' : 'ring'} cx="16" cy="16" r="10" fill="none" stroke="#e46aa3" stroke-width="1.5" />
-	<!-- keyhole -->
-	<circle cx="16" cy="14.2" r="2.7" fill="#fff" />
-	<path d="M14.6 15.6h2.8l.9 5h-4.6z" fill="#fff" />
+	<!-- keyhole: a round head and a tapered slot, one smooth shape, centred in the ring -->
+	<path d="M16 10.6a3 3 0 0 1 1.55 5.57l.85 4.2a.9.9 0 0 1-.88 1.08h-3.04a.9.9 0 0 1-.88-1.08l.85-4.2A3 3 0 0 1 16 10.6z" fill="#fff" />
 	<!-- key: blade toward the keyhole, bow on the right -->
-	<g clip-path="url(#{id}-outside)">
+	<g mask="url(#{id}-outside)">
 		<g class={still ? 'key-still' : 'key'}>
-			<!-- Turning about the shaft (y = 14.25) reads as scaling the key through zero height. -->
-			<g class={still ? '' : 'turn'}>
-				<path d="M18.4 13.5h6v1.5h-6z" fill="url(#{id}-key)" />
-				<path d="M19.2 15h1.3v1.6h-1.3zM21.2 15h1v1.1h-1z" fill="#e46aa3" />
-				<path d="M18.4 13.5l-.6.75.6.75z" fill="#f7b3d2" />
-				<circle cx="26.4" cy="14.25" r="2.6" fill="url(#{id}-key)" />
-				<circle cx="26.4" cy="14.25" r="0.95" fill="#1f0c17" />
+			<!-- Turning about the shaft (y = 13.7) reads as scaling the key through a thin bar. -->
+			<g class={still ? '' : 'turn'} fill="url(#{id}-key)">
+				<path d="M20 12.85h5.6v1.7H20l-.75-.85z" />
+				<path d="M20.9 14.5h2.4v1.7h-.8v-.6h-.8v.6h-.8z" />
+				<path d="M27.9 11.2a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8zm0 1.95a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9z" fill-rule="evenodd" />
 			</g>
 		</g>
 	</g>
@@ -56,21 +57,21 @@
 	}
 	.turn {
 		transform-box: view-box;
-		transform-origin: 0 14.25px;
+		transform-origin: 0 13.7px;
 		animation-name: turn;
 	}
 	.ring {
 		animation-name: ring;
 	}
 	.key-still {
-		transform: translateX(-3.6px);
+		transform: translateX(-3px);
 	}
 	.ring-still {
 		stroke-opacity: 0.45;
 	}
 	@keyframes key {
 		0%, 8% { transform: translateX(0); }
-		24%, 74% { transform: translateX(-5.4px); }
+		24%, 74% { transform: translateX(-5.6px); }
 		90%, 100% { transform: translateX(0); }
 	}
 	/* Edge-on, a key is still a thin bar: it flips from 0.14 to -0.14 rather than through 0. */
@@ -91,7 +92,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.key {
 			animation: none;
-			transform: translateX(-3.6px);
+			transform: translateX(-3px);
 		}
 		.turn {
 			animation: none;
