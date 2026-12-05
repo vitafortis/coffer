@@ -687,7 +687,8 @@ export function createShare(input: { id: string; ciphertext: string; label: stri
 		input.expiresAt,
 		input.maxViews
 	);
-	return getShare(input.id)!;
+	const { ciphertext: _, ...share } = getShare(input.id)!;
+	return share;
 }
 
 /**

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { invalidateAll } from '$app/navigation';
 	import { Link2, LoaderCircle, ShieldCheck } from '@lucide/svelte';
 	import Dialog from './Dialog.svelte';
@@ -29,11 +30,15 @@
 	const target = $derived(sharing.target);
 	const fromSecret = $derived(!!target?.secretId);
 
+	// Reset only when a new share starts. defaultHours comes from the layout's data, which
+	// invalidateAll() replaces after a link is made; tracking it would wipe the new link.
 	$effect(() => {
 		if (!target) return;
 		label = target.label ?? '';
 		value = target.value ?? '';
-		hours = EXPIRY.some((e) => e.hours === defaultHours) ? defaultHours : 24;
+		untrack(() => {
+			hours = EXPIRY.some((e) => e.hours === defaultHours) ? defaultHours : 24;
+		});
 		views = 1;
 		error = '';
 		result = null;
