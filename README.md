@@ -12,6 +12,10 @@
 
 <p align="center"><a href="https://vitafortis.github.io/coffer/">Website and docs</a></p>
 
+<p align="center">
+  <img src="docs/screenshots/overview.png" alt="Coffer: a project's secrets in production" />
+</p>
+
 Coffer stores and shares secrets. It deliberately doesn't push them anywhere: no syncing into
 clouds, CI systems or Kubernetes. Things that need a secret fetch it (`coffer get`) or a person
 copies it.
@@ -47,6 +51,23 @@ copies it.
   clipboard after 30 seconds (if they're still there).
 - **Light and dark**, on the same design system as Orbital, Wharf, Atrium and Saga, in garnet
   (hue 335).
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/projects.png" alt="Projects, with certificates due for renewal" /></td>
+    <td><img src="docs/screenshots/certificates.png" alt="A folder of certificates issued by the lab CA, with days left" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/generate.png" alt="Generate: a certificate issued by a stored CA (light theme)" /></td>
+    <td><img src="docs/screenshots/history.png" alt="A secret's history, with restore" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/share.png" alt="A one-time link, opened: the value shows once and the link is used up" /></td>
+    <td align="center"><img src="docs/screenshots/phone.png" alt="A project on a phone" width="300" /></td>
+  </tr>
+</table>
 
 ## Run it
 
