@@ -364,7 +364,7 @@
 								{:else if s.type === 'keypair'}
 									<span class="truncate text-xs text-muted-foreground">{s.meta.algorithm ?? 'Private key'}</span>
 								{:else}
-									<span class="masked font-mono text-xs">••••••••••••</span>
+									<span class="masked block truncate font-mono text-xs">••••••••••••</span>
 								{/if}
 								{#if s.url || s.note}
 									<p class="truncate text-[0.6875rem] text-muted-foreground">

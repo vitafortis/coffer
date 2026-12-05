@@ -7,7 +7,7 @@
 @custom-variant touch (@media (pointer: coarse));
 @custom-variant mouse (@media (pointer: fine));
 
-/* The ·modern palette (pg·modern, octo·modern, debrief, Orbital, Wharf, Saga) in garnet: primary hue 335,
+/* The ·modern palette (Lanthorn, octo·modern, debrief, Orbital, Wharf, Saga) in garnet: primary hue 335,
    clear of Saga's violet (292), Orbital's blue (255), Wharf's sea green (165) and the red of --danger (25).
    --success sits at 140 like Wharf; the amber of --warning and the red of --danger are unchanged. */
 :root {
